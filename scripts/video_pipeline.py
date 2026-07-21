@@ -64,6 +64,11 @@ def bridge_status(base_url: str) -> dict[str, Any] | None:
 
 
 def login_bridge_hint() -> str:
+    if os.name != "nt":
+        return (
+            "macOS 当前未提供一键登录桥；请只处理公开内容，或按 "
+            "docs/login-fallback.md 自行配置本人有权访问内容的浏览器回退。"
+        )
     return (
         "请先运行 scripts/start-douyin-login-bridge.ps1，加载 "
         "tools/douyin-login-bridge-extension，在已登录的抖音页面刷新后连接一次，"

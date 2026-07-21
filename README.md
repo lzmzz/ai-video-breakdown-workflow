@@ -4,6 +4,24 @@
 
 本项目不会把“播放量高”直接解释成某个单一技巧导致。配套 Codex Skill 会把画面事实、分析推断和未知信息分开，最后输出拆解报告与可继续修改的原创脚本。
 
+## 给普通用户：把地址交给 Agent
+
+你不需要自己安装 Python 包。把下面这句话发给一个**能访问你本机文件和终端**的编程 Agent：
+
+```text
+请安装这个项目：https://github.com/lzmzz/ai-video-breakdown-workflow
+读取仓库里的 AGENT_INSTALL.md，自动判断我的系统、安装缺少的依赖并完成验证。除系统权限确认外，不要让我手动执行安装步骤。
+```
+
+Agent 回复安装完成后，以后直接给它视频链接：
+
+```text
+请用刚安装的视频拆解工作流分析这个链接：<视频链接>
+生成证据包，并把事实、推断和未知信息分开，输出拆解报告和原创改编脚本。
+```
+
+这里的 Agent 必须具备本地文件、终端和网络权限。只有网页聊天能力、不能操作本机的 AI 无法替你完成安装。Windows 的 UAC 确认或 macOS 的管理员密码仍需本人处理，Agent 不会绕过系统权限。
+
 ## 你会得到什么
 
 运行一次后，`workspace/` 中会生成一个新的证据目录，主要包括：
@@ -15,44 +33,60 @@
 - `contact-sheet.jpg`：整条视频的画面总览
 - `analysis-input.md`：给 AI 继续分析的入口
 
-## 环境要求
+## Agent 背后执行的一键安装器
 
-- Windows 10/11 和 PowerShell
-- Python 3.12（安装器默认通过 `py -3.12` 调用）
-- Git
-- FFmpeg，并确保 `ffmpeg`、`ffprobe` 在 `PATH` 中
-- 可选：Codex，用于安装并调用仓库内的分析 Skill
+安装器会检查 Python 3.12、Git、FFmpeg 和 FFprobe；缺少时通过 Windows Package Manager 或 Homebrew 安装，然后下载仓库、创建隔离的 Python 环境并执行 `pip check`。
 
-可以使用 Windows 程序包管理器安装前三项：
+### Windows 10/11
+
+打开 PowerShell，复制整行：
 
 ```powershell
-winget install -e --id Python.Python.3.12
-winget install -e --id Git.Git
-winget install -e --id Gyan.FFmpeg
+irm https://raw.githubusercontent.com/lzmzz/ai-video-breakdown-workflow/main/install-windows.ps1 -OutFile install-windows.ps1; powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
 ```
 
-安装完成后重新打开 PowerShell。
+### macOS
 
-## 三步跑通
+打开 Terminal，复制整行：
 
-```powershell
-git clone https://github.com/lzmzz/ai-video-breakdown-workflow.git
-cd ai-video-breakdown-workflow
-.\scripts\setup-video-intelligence.ps1
+```bash
+curl -fsSL https://raw.githubusercontent.com/lzmzz/ai-video-breakdown-workflow/main/install-macos.sh -o install-macos.sh && bash install-macos.sh
 ```
 
-处理一条链接或本地视频：
+macOS 首次安装 Homebrew 时可能要求输入系统密码，并会显示官方安装过程。安装脚本不会绕过系统权限提示。
+
+如果你已经下载了仓库，也可以直接在仓库根目录运行 `./install-windows.ps1` 或 `bash ./install-macos.sh`。完整检查逻辑见[操作说明](docs/usage.md)；执行网上下载的脚本前，可以先打开文件检查内容。
+
+## 处理一条视频
+
+安装完成后进入终端打印的项目目录。
+
+Windows：
 
 ```powershell
-.\.venv\Scripts\python.exe .\scripts\video_pipeline.py --source "视频链接或本地文件路径" --model base
+.\run-windows.ps1 "视频链接或本地文件路径"
+```
+
+macOS：
+
+```bash
+./run-macos.sh "视频链接或本地文件路径"
 ```
 
 首次使用 Whisper 模型时会下载模型文件。处理完成后，终端会打印证据包目录。
 
-如果使用 Codex，再安装分析 Skill：
+如果使用 Codex，再安装分析 Skill。
+
+Windows：
 
 ```powershell
 .\scripts\install-codex-skills.ps1
+```
+
+macOS：
+
+```bash
+bash ./scripts/install-codex-skills.sh
 ```
 
 重启 Codex 或新建任务后，把证据包目录交给 Codex，并要求它使用 `analyze-viral-video` 分析。

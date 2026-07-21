@@ -17,7 +17,7 @@ MAX_BODY_BYTES = 64 * 1024
 
 if not UPSTREAM.is_dir():
     raise RuntimeError(
-        "Douyin_TikTok_Download_API 未安装，请先运行 scripts/setup-video-intelligence.ps1"
+        "Douyin_TikTok_Download_API 未安装，请先运行对应系统的一键安装脚本"
     )
 
 sys.path.insert(0, str(UPSTREAM))

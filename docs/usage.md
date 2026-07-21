@@ -1,42 +1,51 @@
 # 操作说明
 
-## 1. 安装
+## 1. 一键安装
 
-如果尚未安装 Python 3.12、Git 和 FFmpeg，先运行：
+Windows PowerShell：
 
 ```powershell
-winget install -e --id Python.Python.3.12
-winget install -e --id Git.Git
-winget install -e --id Gyan.FFmpeg
+irm https://raw.githubusercontent.com/lzmzz/ai-video-breakdown-workflow/main/install-windows.ps1 -OutFile install-windows.ps1; powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
 ```
 
-安装完成后重新打开 PowerShell，再进入仓库根目录运行：
+macOS Terminal：
 
-```powershell
-.\scripts\setup-video-intelligence.ps1
+```bash
+curl -fsSL https://raw.githubusercontent.com/lzmzz/ai-video-breakdown-workflow/main/install-macos.sh -o install-macos.sh && bash install-macos.sh
 ```
 
 安装器会完成以下操作：
 
-1. 下载固定提交版本的 `Douyin_TikTok_Download_API` 到本地 `.tools/`；
-2. 创建 `.venv/` Python 3.12 虚拟环境；
-3. 安装视频采集、语音转写、镜头识别和测试依赖；
-4. 运行 `pip check` 检查依赖冲突。
+1. 检查 Python 3.12、Git、FFmpeg 和 FFprobe；
+2. Windows 缺少依赖时调用 `winget`，macOS 缺少依赖时调用 Homebrew；
+3. 下载固定提交版本的 `Douyin_TikTok_Download_API` 到本地 `.tools/`；
+4. 创建 `.venv/` Python 3.12 虚拟环境；
+5. 安装视频采集、语音转写、镜头识别和测试依赖；
+6. 运行 `pip check` 检查依赖冲突。
+
+Windows 没有 `winget` 时，需要先安装或更新 Microsoft App Installer。macOS 没有 Homebrew 时，脚本会调用 Homebrew 官方安装器；首次安装可能要求输入系统密码。
 
 `.tools/` 和 `.venv/` 均已加入 `.gitignore`，不要提交它们。
 
 ## 2. 处理视频
 
-处理链接：
+Windows 处理链接：
 
 ```powershell
-.\.venv\Scripts\python.exe .\scripts\video_pipeline.py --source "https://..." --model base
+.\run-windows.ps1 "https://..."
 ```
 
-处理本地视频：
+Windows 处理本地视频：
 
 ```powershell
-.\.venv\Scripts\python.exe .\scripts\video_pipeline.py --source "D:\videos\demo.mp4" --model base
+.\run-windows.ps1 "D:\videos\demo.mp4"
+```
+
+macOS 处理链接或本地视频：
+
+```bash
+./run-macos.sh "https://..."
+./run-macos.sh "$HOME/Movies/demo.mp4"
 ```
 
 常用参数：
@@ -49,7 +58,7 @@ winget install -e --id Gyan.FFmpeg
 
 ## 3. 让 Codex 生成报告
 
-安装仓库内 Skill：
+Windows 安装仓库内 Skill：
 
 ```powershell
 .\scripts\install-codex-skills.ps1
@@ -59,6 +68,14 @@ winget install -e --id Gyan.FFmpeg
 
 ```powershell
 .\scripts\install-codex-skills.ps1 -Force
+```
+
+macOS：
+
+```bash
+bash ./scripts/install-codex-skills.sh
+# 确认覆盖同名 Skill 时：
+bash ./scripts/install-codex-skills.sh --force
 ```
 
 重启 Codex 或新建任务后，可以这样发出请求：

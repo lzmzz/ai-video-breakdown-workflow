@@ -24,9 +24,9 @@
 
 也可以通过环境变量 `MEDIACRAWLER_ROOT` 指向你自己的安装目录。
 
-## 本地登录桥
+## 本地登录桥（当前仅 Windows）
 
-安装并配置好 MediaCrawler 后，在本仓库根目录运行：
+安装并配置好 MediaCrawler 后，在 Windows 本仓库根目录运行：
 
 ```powershell
 .\scripts\start-douyin-login-bridge.ps1
