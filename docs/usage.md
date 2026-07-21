@@ -2,7 +2,15 @@
 
 ## 1. 安装
 
-在仓库根目录运行：
+如果尚未安装 Python 3.12、Git 和 FFmpeg，先运行：
+
+```powershell
+winget install -e --id Python.Python.3.12
+winget install -e --id Git.Git
+winget install -e --id Gyan.FFmpeg
+```
+
+安装完成后重新打开 PowerShell，再进入仓库根目录运行：
 
 ```powershell
 .\scripts\setup-video-intelligence.ps1

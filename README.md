@@ -19,8 +19,19 @@
 
 - Windows 10/11 和 PowerShell
 - Python 3.12（安装器默认通过 `py -3.12` 调用）
+- Git
 - FFmpeg，并确保 `ffmpeg`、`ffprobe` 在 `PATH` 中
 - 可选：Codex，用于安装并调用仓库内的分析 Skill
+
+可以使用 Windows 程序包管理器安装前三项：
+
+```powershell
+winget install -e --id Python.Python.3.12
+winget install -e --id Git.Git
+winget install -e --id Gyan.FFmpeg
+```
+
+安装完成后重新打开 PowerShell。
 
 ## 三步跑通
 
