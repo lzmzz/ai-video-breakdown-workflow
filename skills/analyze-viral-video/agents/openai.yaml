@@ -1,0 +1,4 @@
+interface:
+  display_name: "爆款视频分析"
+  short_description: "基于字幕与镜头分析视频机制，并迁移为原创口播脚本成稿"
+  default_prompt: "Use $analyze-viral-video to analyze this video evidence and adapt its transferable mechanisms into an original script."

@@ -1,0 +1,5 @@
+faster-whisper==1.2.1
+scenedetect==0.7
+opencv-python==5.0.0.93
+click==8.4.2
+pytest==8.4.2

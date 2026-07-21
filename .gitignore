@@ -1,0 +1,27 @@
+# Local settings and caches
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Downloaded tools and Python environment
+.tools/
+.venv/
+
+# Generated evidence, logs, and media
+workspace/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.m4a
+
+# Local authentication artifacts
+*.pid
+*.log

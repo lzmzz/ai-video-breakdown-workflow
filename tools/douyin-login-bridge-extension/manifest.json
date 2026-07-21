@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "抖音本机登录桥",
+  "version": "1.0.0",
+  "description": "仅在主动点击时，将当前抖音登录态临时交给本机视频采集服务。",
+  "permissions": ["cookies"],
+  "host_permissions": [
+    "https://*.douyin.com/*",
+    "http://127.0.0.1:8765/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "连接抖音登录态"
+  }
+}
